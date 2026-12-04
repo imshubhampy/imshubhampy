@@ -20,7 +20,7 @@ type CommandPaletteProps = {
 
 function PaletteIcon({ kind }: { kind: CommandKind }) {
   const common =
-    'h-4 w-4 text-stone-400 transition-colors group-aria-selected:text-teal-700 dark:group-aria-selected:text-teal-300'
+    'h-4 w-4 text-stone-400 transition-colors group-aria-selected:text-ember-700 dark:group-aria-selected:text-ember-300'
   switch (kind) {
     case 'top':
       return (
@@ -120,25 +120,14 @@ export function CommandPalette({
         kind: 'copy',
         perform: () => copyValue(window.location.href, 'url'),
       },
-      ...socialLinks.map(({ id, label, handle, href }) => ({
+      ...socialLinks.map(({ id, label, href }) => ({
         id: `social-${id}`,
-        label:
-          copiedLabel === id
-            ? `Copied ${label}!`
-            : id === 'discord'
-              ? `Copy Discord handle (${handle})`
-              : id === 'email'
-                ? `Copy email (${handle})`
-                : `Open ${label} (${handle})`,
+        label: `Open ${label} profile`,
         hint: 'Connect',
         kind: 'social' as const,
         perform: () => {
-          if (id === 'discord' || id === 'email') {
-            copyValue(handle, id)
-          } else {
-            onClose()
-            window.open(href, '_blank', 'noopener,noreferrer')
-          }
+          onClose()
+          window.open(href, '_blank', 'noopener,noreferrer')
         },
       })),
     ]
@@ -251,14 +240,14 @@ export function CommandPalette({
                     aria-selected={active}
                     className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
                       active
-                        ? 'bg-teal-600/10 text-teal-800 dark:bg-teal-400/15 dark:text-teal-300'
+                        ? 'bg-ember-600/10 text-ember-800 dark:bg-ember-400/15 dark:text-ember-300'
                         : 'text-stone-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800/60'
                     }`}
                   >
                     <span
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                         active
-                          ? 'border-teal-600/25 bg-teal-600/10 dark:border-teal-400/25 dark:bg-teal-400/10'
+                          ? 'border-ember-600/25 bg-ember-600/10 dark:border-ember-400/25 dark:bg-ember-400/10'
                           : 'border-stone-200 bg-white/60 dark:border-stone-800 dark:bg-stone-800/60'
                       }`}
                     >

@@ -1,11 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { CommandPalette } from './components/CommandPalette'
-import { Header } from './components/Header'
 import { InterestBento } from './components/InterestBento'
+import { ProjectCards } from './components/ProjectCards'
 import { QuestionDeck } from './components/QuestionDeck'
 import { Reveal } from './components/Reveal'
 import { SocialLinks } from './components/SocialLinks'
-import { focusAreas, navLinks, nowItems } from './data'
+import { focusAreas, nowItems } from './data'
 
 type SectionProps = {
   id: string
@@ -23,12 +23,12 @@ function Section({ id, number, title, children }: SectionProps) {
       <div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 sm:px-8 sm:py-24 md:grid-cols-[12rem_1fr] md:gap-16">
         <Reveal className="md:sticky md:top-24 md:self-start">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs tracking-widest text-teal-700 dark:text-teal-400">
+            <span className="font-mono text-xs tracking-widest text-ember-700 dark:text-ember-400">
               {number}
             </span>
             <span
               aria-hidden="true"
-              className="h-px w-8 bg-gradient-to-r from-teal-600/50 to-transparent dark:from-teal-400/50"
+              className="h-px w-8 bg-gradient-to-r from-ember-600/50 to-transparent dark:from-ember-400/50"
             />
           </div>
           <h2 className="mt-2.5 font-serif text-3xl tracking-tight text-stone-900 dark:text-stone-50">
@@ -59,11 +59,11 @@ function FocusList() {
                 aria-expanded={isOpen}
                 className="grid w-full items-baseline gap-2 rounded-lg text-left transition-colors sm:grid-cols-[13rem_1fr_auto] sm:gap-6"
               >
-                <span className="flex items-center gap-2.5 font-medium text-stone-900 transition-colors group-hover/item:text-teal-700 dark:text-stone-100 dark:group-hover/item:text-teal-300">
+                <span className="flex items-center gap-2.5 font-medium text-stone-900 transition-colors group-hover/item:text-ember-700 dark:text-stone-100 dark:group-hover/item:text-ember-300">
                   <span
                     className={`font-mono text-[11px] transition-colors ${
                       isOpen
-                        ? 'text-teal-600 dark:text-teal-400'
+                        ? 'text-ember-600 dark:text-ember-400'
                         : 'text-stone-400 dark:text-stone-500'
                     }`}
                   >
@@ -78,7 +78,7 @@ function FocusList() {
                   aria-hidden="true"
                   className={`hidden h-5 w-5 items-center justify-center rounded-full border font-mono text-xs transition-all duration-300 sm:inline-flex ${
                     isOpen
-                      ? 'rotate-45 border-teal-600/30 bg-teal-600/10 text-teal-600 dark:border-teal-400/30 dark:bg-teal-400/10 dark:text-teal-400'
+                      ? 'rotate-45 border-ember-600/30 bg-ember-600/10 text-ember-600 dark:border-ember-400/30 dark:bg-ember-400/10 dark:text-ember-400'
                       : 'border-stone-200 text-stone-400 group-hover/item:border-stone-300 dark:border-stone-800'
                   }`}
                 >
@@ -94,7 +94,7 @@ function FocusList() {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="rounded-lg border border-teal-600/15 bg-teal-50/50 px-3.5 py-2.5 font-mono text-xs leading-relaxed text-teal-900 sm:ml-[14.5rem] dark:border-teal-400/15 dark:bg-teal-950/30 dark:text-teal-200">
+                <p className="rounded-lg border border-ember-600/15 bg-ember-50/50 px-3.5 py-2.5 font-mono text-xs leading-relaxed text-ember-900 sm:ml-[14.5rem] dark:border-ember-400/15 dark:bg-ember-950/30 dark:text-ember-200">
                   ↳ {detail}
                 </p>
               </div>
@@ -129,7 +129,7 @@ function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-teal-500/10 blur-3xl dark:bg-teal-400/10"
+        className="pointer-events-none absolute -top-24 left-1/2 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-ember-500/10 blur-3xl dark:bg-ember-400/10"
       />
 
       <div className="relative mx-auto grid min-h-[82vh] max-w-6xl items-center gap-12 px-6 py-20 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
@@ -138,31 +138,31 @@ function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -inset-1 rounded-full bg-gradient-to-tr from-teal-500/30 to-transparent opacity-70 blur-md"
+                className="absolute -inset-1 rounded-full bg-gradient-to-tr from-ember-500/30 to-transparent opacity-70 blur-md"
               />
               <img
                 src="/logo.png"
-                alt="Shubham's profile picture"
+                alt="Personal site logo"
                 width={88}
                 height={88}
                 className="relative h-20 w-20 rounded-full border border-stone-200 bg-white object-cover shadow-md transition-transform duration-300 hover:scale-105 sm:h-22 sm:w-22 dark:border-stone-700"
               />
               <span
                 aria-hidden="true"
-                className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full border-2 border-stone-50 bg-teal-500 dark:border-stone-950 dark:bg-teal-400"
+                className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full border-2 border-stone-50 bg-ember-500 dark:border-stone-950 dark:bg-ember-400"
               />
             </div>
             <div className="inline-flex items-center gap-2 rounded-full border border-stone-200/90 bg-white/80 px-3.5 py-1.5 text-xs text-stone-600 shadow-xs backdrop-blur-sm dark:border-stone-800 dark:bg-stone-900/70 dark:text-stone-300">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-500 opacity-60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ember-500 opacity-60" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-ember-600 dark:bg-ember-400" />
               </span>
               <span>Learning &amp; building</span>
             </div>
           </div>
 
           <p
-            className="animate-fade-up mt-8 font-mono text-xs uppercase tracking-[0.26em] text-teal-700 dark:text-teal-400"
+            className="animate-fade-up mt-8 font-mono text-xs uppercase tracking-[0.26em] text-ember-700 dark:text-ember-400"
             style={{ animationDelay: '60ms' }}
           >
             Student · Programmer · Curious Mind
@@ -232,17 +232,17 @@ function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
           style={{ animationDelay: '360ms' }}
           aria-label="At a glance"
         >
-          <div className="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-br from-teal-500/10 via-transparent to-transparent blur-2xl" />
+          <div className="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-br from-ember-500/10 via-transparent to-transparent blur-2xl" />
           <div className="relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white/70 p-5 shadow-lg shadow-stone-200/40 backdrop-blur-md dark:border-stone-800/90 dark:bg-stone-900/60 dark:shadow-black/20">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-ember-700 dark:text-ember-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-ember-600 dark:bg-ember-400" />
                 At a glance
               </span>
               <div className="flex gap-1" aria-hidden="true">
                 <span className="h-1.5 w-1.5 rounded-full bg-stone-300 dark:bg-stone-700" />
                 <span className="h-1.5 w-1.5 rounded-full bg-stone-300 dark:bg-stone-700" />
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-500/60" />
+                <span className="h-1.5 w-1.5 rounded-full bg-ember-500/60" />
               </div>
             </div>
 
@@ -257,15 +257,148 @@ function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
               <span className="font-mono text-[10px] uppercase tracking-widest text-stone-400">
                 Status
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-600/10 px-2.5 py-1 text-[11px] font-medium text-teal-700 dark:bg-teal-400/10 dark:text-teal-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-600 dark:bg-teal-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-ember-600/10 px-2.5 py-1 text-[11px] font-medium text-ember-700 dark:bg-ember-400/10 dark:text-ember-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-ember-600 dark:bg-ember-400" />
                 Open to ideas
               </span>
             </div>
           </div>
         </aside>
       </div>
+
+      <a
+        href="#about"
+        aria-label="Scroll down to the about section"
+        className="group absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-stone-400 transition-colors hover:text-ember-700 sm:flex dark:hover:text-ember-400"
+      >
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em]">
+          Scroll
+        </span>
+        <span className="flex h-8 w-5 items-start justify-center rounded-full border border-stone-300 p-1 transition-colors group-hover:border-ember-600/50 dark:border-stone-700 dark:group-hover:border-ember-400/50">
+          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-ember-600 dark:bg-ember-400" />
+        </span>
+      </a>
     </section>
+  )
+}
+
+function ScrollProgress() {
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    const update = () => {
+      const { scrollTop, scrollHeight, clientHeight } = document.documentElement
+      const total = scrollHeight - clientHeight
+      setProgress(total > 0 ? Math.min(1, Math.max(0, scrollTop / total)) : 0)
+    }
+
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+
+  return (
+    <div
+      aria-hidden="true"
+      className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-ember-500 via-ember-400 to-ember-600 transition-transform duration-150 ease-out dark:from-ember-400 dark:via-ember-300 dark:to-ember-500"
+      style={{ transform: `scaleX(${progress})` }}
+    />
+  )
+}
+
+type FloatingControlsProps = {
+  dark: boolean
+  onToggleTheme: () => void
+  onOpenPalette: () => void
+}
+
+function FloatingControls({
+  dark,
+  onToggleTheme,
+  onOpenPalette,
+}: FloatingControlsProps) {
+  const [showTop, setShowTop] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 600)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Back to top"
+        className={`flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-white/85 text-stone-600 shadow-md shadow-stone-200/40 backdrop-blur-sm transition-all duration-300 hover:border-ember-600/40 hover:text-ember-700 active:scale-95 dark:border-stone-800 dark:bg-stone-900/85 dark:text-stone-300 dark:shadow-black/20 dark:hover:border-ember-400/40 dark:hover:text-ember-300 ${
+          showTop
+            ? 'translate-y-0 opacity-100'
+            : 'pointer-events-none translate-y-2 opacity-0'
+        }`}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-4 w-4"
+        >
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        onClick={onToggleTheme}
+        aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+        className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-white/85 text-stone-600 shadow-md shadow-stone-200/40 backdrop-blur-sm transition-all hover:border-stone-400 hover:text-stone-900 active:scale-95 dark:border-stone-800 dark:bg-stone-900/85 dark:text-stone-300 dark:shadow-black/20 dark:hover:border-stone-600 dark:hover:text-stone-50"
+      >
+        {dark ? (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            className="h-4 w-4"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+        ) : (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            className="h-4 w-4"
+          >
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+          </svg>
+        )}
+      </button>
+
+      <button
+        type="button"
+        onClick={onOpenPalette}
+        aria-label="Open quick navigation (press / or Ctrl+K)"
+        className="group flex items-center gap-1.5 rounded-full border border-stone-200 bg-white/85 px-3 py-1.5 font-mono text-[11px] text-stone-500 shadow-md shadow-stone-200/40 backdrop-blur-sm transition-all hover:border-ember-600/40 hover:text-ember-700 active:scale-95 dark:border-stone-800 dark:bg-stone-900/85 dark:text-stone-400 dark:shadow-black/20 dark:hover:border-ember-400/40 dark:hover:text-ember-300"
+      >
+        <span className="hidden sm:inline">press</span>
+        <kbd className="rounded border border-stone-200 bg-stone-100 px-1.5 py-0.5 text-[10px] text-stone-600 transition-colors group-hover:border-ember-600/30 group-hover:text-ember-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:group-hover:text-ember-300">
+          /
+        </kbd>
+        <span className="hidden sm:inline">to jump</span>
+      </button>
+    </div>
   )
 }
 
@@ -275,40 +408,12 @@ function App() {
     if (stored) return stored === 'dark'
     return window.matchMedia('(prefers-color-scheme: dark)').matches
   })
-  const [activeSection, setActiveSection] = useState('about')
   const [paletteOpen, setPaletteOpen] = useState(false)
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
     window.localStorage.setItem('theme', dark ? 'dark' : 'light')
   }, [dark])
-
-  useEffect(() => {
-    const sectionIds = navLinks.map((link) => link.href.slice(1))
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null)
-
-    if (!elements.length) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id)
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.4, 0.7],
-      },
-    )
-
-    elements.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -333,12 +438,7 @@ function App() {
 
   return (
     <div className="min-h-screen">
-      <Header
-        activeSection={activeSection}
-        dark={dark}
-        onToggleTheme={() => setDark((value) => !value)}
-        onOpenPalette={() => setPaletteOpen(true)}
-      />
+      <ScrollProgress />
 
       <main>
         <Hero onOpenPalette={() => setPaletteOpen(true)} />
@@ -379,7 +479,16 @@ function App() {
           <InterestBento />
         </Section>
 
-        <Section id="now" number="04" title="Now">
+        <Section id="projects" number="04" title="Projects">
+          <p>
+            Things I&apos;ve built to learn by shipping — small, focused tools
+            that go a little deeper than the surface. Click through to the
+            source on GitHub.
+          </p>
+          <ProjectCards />
+        </Section>
+
+        <Section id="now" number="05" title="Now">
           <p>
             I&apos;m still learning, experimenting, and figuring things out —
             and I don&apos;t think everything needs to be mapped out in advance.
@@ -388,7 +497,7 @@ function App() {
           <ol className="relative space-y-7 border-l border-stone-200/80 pl-8 dark:border-stone-800/80">
             {nowItems.map(({ label, text }, index) => (
               <li key={label} className="group relative">
-                <span className="absolute -left-[2.75rem] top-0 flex h-6 w-6 items-center justify-center rounded-full border border-stone-200/90 bg-stone-50 font-mono text-[10px] text-teal-700 shadow-xs transition-colors group-hover:border-teal-600/40 dark:border-stone-800 dark:bg-stone-950 dark:text-teal-400">
+                <span className="absolute -left-[2.75rem] top-0 flex h-6 w-6 items-center justify-center rounded-full border border-stone-200/90 bg-stone-50 font-mono text-[10px] text-ember-700 shadow-xs transition-colors group-hover:border-ember-600/40 dark:border-stone-800 dark:bg-stone-950 dark:text-ember-400">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <h3 className="text-sm font-medium text-stone-900 dark:text-stone-100">
@@ -402,7 +511,7 @@ function App() {
           </ol>
         </Section>
 
-        <Section id="website" number="05" title="This website">
+        <Section id="website" number="06" title="This website">
           <p>
             A quiet little corner of the internet for things I&apos;m building,
             ideas I&apos;m exploring, interesting things I&apos;ve learned, and
@@ -418,13 +527,13 @@ function App() {
       <footer className="relative overflow-hidden border-t border-stone-200/80 bg-white/40 dark:border-stone-800/80 dark:bg-stone-900/20">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-teal-500/10 blur-3xl dark:bg-teal-400/10"
+          className="pointer-events-none absolute -bottom-24 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-ember-500/10 blur-3xl dark:bg-ember-400/10"
         />
         <div className="relative mx-auto max-w-6xl px-6 py-16 sm:px-8">
           <div className="grid gap-10 sm:grid-cols-[1fr_auto] sm:items-end">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
-                Say hello
+              <p className="font-mono text-[11px] uppercase tracking-widest text-ember-700 dark:text-ember-400">
+                Find the code
               </p>
               <p className="mt-3 max-w-xl font-serif text-2xl leading-snug text-stone-800 sm:text-3xl dark:text-stone-200">
                 Currently learning. Constantly exploring. Building along the way.
@@ -434,10 +543,12 @@ function App() {
               </div>
             </div>
             <a
-              href="mailto:imshubhampy@gmail.com"
+              href="https://github.com/imshubhampy"
+              target="_blank"
+              rel="noreferrer"
               className="group inline-flex items-center gap-2 self-start rounded-full bg-stone-900 px-5 py-2.5 text-sm font-medium text-stone-50 shadow-sm transition-all hover:bg-stone-800 hover:shadow-md active:scale-[0.98] sm:self-auto dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white"
             >
-              <span>Get in touch</span>
+              <span>Visit GitHub</span>
               <span
                 aria-hidden="true"
                 className="transition-transform group-hover:translate-x-0.5"
@@ -471,6 +582,12 @@ function App() {
           </div>
         </div>
       </footer>
+
+      <FloatingControls
+        dark={dark}
+        onToggleTheme={() => setDark((value) => !value)}
+        onOpenPalette={() => setPaletteOpen(true)}
+      />
 
       <CommandPalette
         open={paletteOpen}

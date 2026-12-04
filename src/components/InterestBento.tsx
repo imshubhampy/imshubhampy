@@ -42,9 +42,9 @@ function MiniKnightBoard() {
               }`}
               className={`flex h-6 w-6 items-center justify-center rounded-[4px] text-xs transition-all duration-150 sm:h-7 sm:w-7 ${
                 isCurrent
-                  ? 'scale-105 bg-teal-600 text-white shadow-sm dark:bg-teal-500 dark:text-stone-950'
+                  ? 'scale-105 bg-ember-600 text-white shadow-sm dark:bg-ember-500 dark:text-stone-950'
                   : reachable
-                    ? 'bg-teal-500/20 text-teal-700 hover:bg-teal-500/35 dark:bg-teal-400/20 dark:text-teal-300 dark:hover:bg-teal-400/35'
+                    ? 'bg-ember-500/20 text-ember-700 hover:bg-ember-500/35 dark:bg-ember-400/20 dark:text-ember-300 dark:hover:bg-ember-400/35'
                     : isDarkSquare
                       ? 'bg-stone-300/60 hover:bg-stone-300 dark:bg-stone-800 dark:hover:bg-stone-700'
                       : 'bg-stone-50 hover:bg-stone-100 dark:bg-stone-900 dark:hover:bg-stone-800'
@@ -70,7 +70,7 @@ function ZetaToggle() {
       <button
         type="button"
         onClick={() => setEulerForm((v) => !v)}
-        className="group flex items-center gap-2 rounded-lg border border-stone-200 bg-stone-100/70 px-3 py-1.5 font-mono text-xs text-stone-700 transition-colors hover:border-teal-500/50 hover:text-teal-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300 dark:hover:border-teal-400/50 dark:hover:text-teal-300"
+        className="group flex items-center gap-2 rounded-lg border border-stone-200 bg-stone-100/70 px-3 py-1.5 font-mono text-xs text-stone-700 transition-colors hover:border-ember-500/50 hover:text-ember-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300 dark:hover:border-ember-400/50 dark:hover:text-ember-300"
       >
         <span>
           {eulerForm ? 'ζ(s) = ∏ (1 − p⁻ˢ)⁻¹' : 'ζ(s) = ∑ n⁻ˢ'}
@@ -84,7 +84,7 @@ function ZetaToggle() {
 }
 
 function CuriosityIcon({ kind }: { kind: CuriosityKind }) {
-  const common = 'h-4 w-4 text-teal-700 dark:text-teal-400'
+  const common = 'h-4 w-4 text-ember-700 dark:text-ember-400'
   switch (kind) {
     case 'math':
       return (
@@ -134,13 +134,13 @@ export function InterestBento() {
             onMouseMove={handleSpotlightMove}
             className={`spotlight-card hairline-accent group flex flex-col justify-between rounded-2xl border border-stone-200/90 p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-lg hover:shadow-stone-200/50 dark:border-stone-800/90 dark:hover:border-stone-700 dark:hover:shadow-black/20 ${
               isFeatured
-                ? 'bg-gradient-to-br from-white/80 to-teal-50/40 sm:col-span-3 dark:from-stone-900/60 dark:to-teal-950/20'
+                ? 'bg-gradient-to-br from-white/80 to-ember-50/40 sm:col-span-3 dark:from-stone-900/60 dark:to-ember-950/20'
                 : 'bg-white/60 sm:col-span-2 dark:bg-stone-900/40'
             }`}
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200/80 bg-stone-50 shadow-xs transition-colors group-hover:border-teal-500/30 dark:border-stone-800 dark:bg-stone-900">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200/80 bg-stone-50 shadow-xs transition-colors group-hover:border-ember-500/30 dark:border-stone-800 dark:bg-stone-900">
                   <CuriosityIcon kind={kind} />
                 </div>
                 <span className="font-mono text-[11px] tracking-wide text-stone-400">

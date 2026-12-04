@@ -16,12 +16,12 @@ export function QuestionDeck() {
     <div className="relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white/70 p-6 shadow-xs backdrop-blur-sm sm:p-7 dark:border-stone-800/90 dark:bg-stone-900/50">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-teal-500/10 blur-2xl dark:bg-teal-400/10"
+        className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-ember-500/10 blur-2xl dark:bg-ember-400/10"
       />
 
       <div className="relative flex items-center justify-between gap-4">
-        <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-teal-700 dark:text-teal-400">
-          <span className="h-1 w-1 rounded-full bg-teal-600 dark:bg-teal-400" />
+        <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-ember-700 dark:text-ember-400">
+          <span className="h-1 w-1 rounded-full bg-ember-600 dark:bg-ember-400" />
           Questions I like asking
         </span>
         <span className="font-mono text-xs tabular-nums text-stone-400">
@@ -49,7 +49,7 @@ export function QuestionDeck() {
               onClick={() => setIndex(dot)}
               className={`h-1.5 rounded-full transition-all duration-300 ${
                 dot === index
-                  ? 'w-5 bg-teal-600 dark:bg-teal-400'
+                  ? 'w-5 bg-ember-600 dark:bg-ember-400'
                   : 'w-1.5 bg-stone-300 hover:bg-stone-400 dark:bg-stone-700 dark:hover:bg-stone-600'
               }`}
             />
@@ -61,14 +61,14 @@ export function QuestionDeck() {
             type="button"
             onClick={prev}
             aria-label="Previous question"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 bg-stone-50 text-stone-600 transition-all hover:border-teal-600/40 hover:text-teal-700 active:scale-95 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:border-teal-400/40 dark:hover:text-teal-300"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 bg-stone-50 text-stone-600 transition-all hover:border-ember-600/40 hover:text-ember-700 active:scale-95 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:border-ember-400/40 dark:hover:text-ember-300"
           >
             <span aria-hidden="true">←</span>
           </button>
           <button
             type="button"
             onClick={next}
-            className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-medium text-stone-700 transition-all hover:border-teal-600/40 hover:text-teal-700 active:scale-95 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:border-teal-400/40 dark:hover:text-teal-300"
+            className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-medium text-stone-700 transition-all hover:border-ember-600/40 hover:text-ember-700 active:scale-95 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:border-ember-400/40 dark:hover:text-ember-300"
           >
             <span>Next</span>
             <span aria-hidden="true">→</span>

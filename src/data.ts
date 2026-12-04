@@ -24,8 +24,19 @@ export type NavLink = {
   label: string
 }
 
+export type ProjectKind = 'chess' | 'terminal' | 'image'
+
+export type Project = {
+  slug: string
+  title: string
+  description: string
+  tags: string[]
+  href: string
+  kind: ProjectKind
+}
+
 export type SocialLink = {
-  id: 'email' | 'github' | 'discord' | 'x'
+  id: 'github'
   label: string
   handle: string
   href?: string
@@ -35,29 +46,47 @@ export const navLinks: NavLink[] = [
   { href: '#about', label: 'About' },
   { href: '#focus', label: 'Focus' },
   { href: '#interests', label: 'Interests' },
+  { href: '#projects', label: 'Projects' },
   { href: '#now', label: 'Now' },
   { href: '#website', label: 'Website' },
 ]
 
-export const socialLinks: SocialLink[] = [
+export const projects: Project[] = [
   {
-    id: 'email',
-    label: 'Email',
-    handle: 'imshubhampy@gmail.com',
-    href: 'mailto:imshubhampy@gmail.com',
+    slug: 'ironclad',
+    title: 'Ironclad',
+    description:
+      'A UCI-compatible chess engine written in Rust. It uses cozy-chess for fast, legal bitboard move generation and implements its own iterative-deepening principal-variation search.',
+    tags: ['Rust', 'UCI', 'Bitboards', 'Search'],
+    href: 'https://github.com/imshubhampy/Ironclad',
+    kind: 'chess',
   },
+  {
+    slug: 'kadak',
+    title: 'Kadak',
+    description:
+      'Minimal, ephemeral peer-to-peer terminal chat over SSH. Every peer has an Ed25519 keypair, and messages travel over a dedicated SSH subsystem between mutually pinned peers — nothing is ever written to disk.',
+    tags: ['SSH', 'Ed25519', 'P2P', 'Ephemeral'],
+    href: 'https://github.com/imshubhampy/Kadak',
+    kind: 'terminal',
+  },
+  {
+    slug: 'sanol',
+    title: 'sanol',
+    description:
+      'A Node.js command-line tool that converts an image into ASCII art and saves it to a .txt file. Run it with the single command sanol.',
+    tags: ['Node.js', 'CLI', 'ASCII art'],
+    href: 'https://github.com/imshubhampy/sanol',
+    kind: 'image',
+  },
+]
+
+export const socialLinks: SocialLink[] = [
   {
     id: 'github',
     label: 'GitHub',
     handle: 'imshubhampy',
     href: 'https://github.com/imshubhampy',
-  },
-  { id: 'discord', label: 'Discord', handle: 'py.shubham' },
-  {
-    id: 'x',
-    label: 'X',
-    handle: 'py.shubham',
-    href: 'https://x.com/py.shubham',
   },
 ]
 
