@@ -43,7 +43,7 @@ export function ProjectCards() {
         <div
           key={slug}
           onMouseMove={handleSpotlightMove}
-          className="spotlight-card hairline-accent group flex flex-col rounded-2xl border border-stone-200/90 bg-white/60 p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-lg hover:shadow-stone-200/50 dark:border-stone-800/90 dark:bg-stone-900/40 dark:hover:border-stone-700 dark:hover:shadow-black/20"
+          className="spotlight-card hairline-accent group flex flex-col rounded-2xl border border-stone-200/90 bg-white/60 p-6 transition-colors duration-300 hover:border-stone-300 dark:border-stone-800/90 dark:bg-stone-900/40 dark:hover:border-stone-700"
         >
           <div className="flex items-start justify-between gap-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200/80 bg-stone-50 shadow-xs transition-colors group-hover:border-ember-500/30 dark:border-stone-800 dark:bg-stone-900">

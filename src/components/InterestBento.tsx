@@ -132,10 +132,8 @@ export function InterestBento() {
           <div
             key={title}
             onMouseMove={handleSpotlightMove}
-            className={`spotlight-card hairline-accent group flex flex-col justify-between rounded-2xl border border-stone-200/90 p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-stone-300 hover:shadow-lg hover:shadow-stone-200/50 dark:border-stone-800/90 dark:hover:border-stone-700 dark:hover:shadow-black/20 ${
-              isFeatured
-                ? 'bg-gradient-to-br from-white/80 to-ember-50/40 sm:col-span-3 dark:from-stone-900/60 dark:to-ember-950/20'
-                : 'bg-white/60 sm:col-span-2 dark:bg-stone-900/40'
+            className={`spotlight-card hairline-accent group flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white/60 p-6 transition-colors duration-300 hover:border-stone-300 dark:border-stone-800/90 dark:bg-stone-900/40 dark:hover:border-stone-700 ${
+              isFeatured ? 'sm:col-span-3' : 'sm:col-span-2'
             }`}
           >
             <div>

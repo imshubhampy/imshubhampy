@@ -14,7 +14,7 @@ function SocialIcon({ id }: { id: SocialLink['id'] }) {
 
 export function SocialLinks() {
   const linkClass =
-    'group inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white/70 px-3 py-1.5 font-mono text-[11px] text-stone-500 shadow-xs transition-all hover:-translate-y-0.5 hover:border-ember-600/40 hover:text-ember-700 active:translate-y-0 active:scale-95 dark:border-stone-800 dark:bg-stone-900/50 dark:text-stone-400 dark:hover:border-ember-400/40 dark:hover:text-ember-300'
+    'group inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white/70 px-3 py-1.5 font-mono text-[11px] text-stone-500 transition-colors hover:border-ember-600/40 hover:text-ember-700 dark:border-stone-800 dark:bg-stone-900/50 dark:text-stone-400 dark:hover:border-ember-400/40 dark:hover:text-ember-300'
 
   return (
     <div className="flex flex-wrap items-center gap-2">

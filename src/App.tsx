@@ -122,41 +122,18 @@ function GlanceRow({ label, value }: { label: string; value: string }) {
 function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
   return (
     <section id="top" className="relative overflow-hidden">
-      {/* Subtle atmospheric dot grid + soft radial glow */}
-      <div
-        aria-hidden="true"
-        className="bg-dot-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,#000_35%,transparent_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-ember-500/10 blur-3xl dark:bg-ember-400/10"
-      />
-
       <div className="relative mx-auto grid min-h-[82vh] max-w-6xl items-center gap-12 px-6 py-20 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div>
           <div className="animate-fade-up flex flex-wrap items-center gap-4">
-            <div className="relative">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-1 rounded-full bg-gradient-to-tr from-ember-500/30 to-transparent opacity-70 blur-md"
-              />
-              <img
-                src="/logo.png"
-                alt="Personal site logo"
-                width={88}
-                height={88}
-                className="relative h-20 w-20 rounded-full border border-stone-200 bg-white object-cover shadow-md transition-transform duration-300 hover:scale-105 sm:h-22 sm:w-22 dark:border-stone-700"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute bottom-1 right-1 h-3.5 w-3.5 rounded-full border-2 border-stone-50 bg-ember-500 dark:border-stone-950 dark:bg-ember-400"
-              />
-            </div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-stone-200/90 bg-white/80 px-3.5 py-1.5 text-xs text-stone-600 shadow-xs backdrop-blur-sm dark:border-stone-800 dark:bg-stone-900/70 dark:text-stone-300">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ember-500 opacity-60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-ember-600 dark:bg-ember-400" />
-              </span>
+            <img
+              src="/logo.png"
+              alt="Personal site logo"
+              width={88}
+              height={88}
+              className="h-20 w-20 rounded-full border border-stone-200 object-cover transition-transform duration-300 hover:scale-105 sm:h-22 sm:w-22 dark:border-stone-700"
+            />
+            <div className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white/80 px-3.5 py-1.5 text-xs text-stone-600 backdrop-blur-sm dark:border-stone-800 dark:bg-stone-900/70 dark:text-stone-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-moss-500 dark:bg-moss-400" />
               <span>Learning &amp; building</span>
             </div>
           </div>
@@ -232,19 +209,11 @@ function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
           style={{ animationDelay: '360ms' }}
           aria-label="At a glance"
         >
-          <div className="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-br from-ember-500/10 via-transparent to-transparent blur-2xl" />
-          <div className="relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white/70 p-5 shadow-lg shadow-stone-200/40 backdrop-blur-md dark:border-stone-800/90 dark:bg-stone-900/60 dark:shadow-black/20">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-ember-700 dark:text-ember-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-ember-600 dark:bg-ember-400" />
-                At a glance
-              </span>
-              <div className="flex gap-1" aria-hidden="true">
-                <span className="h-1.5 w-1.5 rounded-full bg-stone-300 dark:bg-stone-700" />
-                <span className="h-1.5 w-1.5 rounded-full bg-stone-300 dark:bg-stone-700" />
-                <span className="h-1.5 w-1.5 rounded-full bg-ember-500/60" />
-              </div>
-            </div>
+          <div className="relative rounded-2xl border border-stone-200 bg-white/70 p-5 backdrop-blur-md dark:border-stone-800 dark:bg-stone-900/60">
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-ember-700 dark:text-ember-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-moss-500 dark:bg-moss-400" />
+              At a glance
+            </span>
 
             <dl className="mt-5 space-y-3">
               <GlanceRow label="Focus" value="CS · AI · Systems" />
@@ -258,7 +227,7 @@ function Hero({ onOpenPalette }: { onOpenPalette: () => void }) {
                 Status
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-ember-600/10 px-2.5 py-1 text-[11px] font-medium text-ember-700 dark:bg-ember-400/10 dark:text-ember-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-ember-600 dark:bg-ember-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-moss-500 dark:bg-moss-400" />
                 Open to ideas
               </span>
             </div>
@@ -300,7 +269,7 @@ function ScrollProgress() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-ember-500 via-ember-400 to-ember-600 transition-transform duration-150 ease-out dark:from-ember-400 dark:via-ember-300 dark:to-ember-500"
+      className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-ember-500 transition-transform duration-150 ease-out dark:bg-ember-400"
       style={{ transform: `scaleX(${progress})` }}
     />
   )
@@ -332,7 +301,7 @@ function FloatingControls({
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Back to top"
-        className={`flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-white/85 text-stone-600 shadow-md shadow-stone-200/40 backdrop-blur-sm transition-all duration-300 hover:border-ember-600/40 hover:text-ember-700 active:scale-95 dark:border-stone-800 dark:bg-stone-900/85 dark:text-stone-300 dark:shadow-black/20 dark:hover:border-ember-400/40 dark:hover:text-ember-300 ${
+        className={`flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-white/90 text-stone-600 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-ember-600/40 hover:text-ember-700 active:scale-95 dark:border-stone-800 dark:bg-stone-900/90 dark:text-stone-300 dark:hover:border-ember-400/40 dark:hover:text-ember-300 ${
           showTop
             ? 'translate-y-0 opacity-100'
             : 'pointer-events-none translate-y-2 opacity-0'
@@ -356,7 +325,7 @@ function FloatingControls({
         type="button"
         onClick={onToggleTheme}
         aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-        className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-white/85 text-stone-600 shadow-md shadow-stone-200/40 backdrop-blur-sm transition-all hover:border-stone-400 hover:text-stone-900 active:scale-95 dark:border-stone-800 dark:bg-stone-900/85 dark:text-stone-300 dark:shadow-black/20 dark:hover:border-stone-600 dark:hover:text-stone-50"
+        className="flex h-9 w-9 items-center justify-center rounded-full border border-stone-200 bg-white/90 text-stone-600 shadow-sm backdrop-blur-sm transition-all hover:border-stone-400 hover:text-stone-900 active:scale-95 dark:border-stone-800 dark:bg-stone-900/90 dark:text-stone-300 dark:hover:border-stone-600 dark:hover:text-stone-50"
       >
         {dark ? (
           <svg
@@ -390,7 +359,7 @@ function FloatingControls({
         type="button"
         onClick={onOpenPalette}
         aria-label="Open quick navigation (press / or Ctrl+K)"
-        className="group flex items-center gap-1.5 rounded-full border border-stone-200 bg-white/85 px-3 py-1.5 font-mono text-[11px] text-stone-500 shadow-md shadow-stone-200/40 backdrop-blur-sm transition-all hover:border-ember-600/40 hover:text-ember-700 active:scale-95 dark:border-stone-800 dark:bg-stone-900/85 dark:text-stone-400 dark:shadow-black/20 dark:hover:border-ember-400/40 dark:hover:text-ember-300"
+        className="group flex items-center gap-1.5 rounded-full border border-stone-200 bg-white/90 px-3 py-1.5 font-mono text-[11px] text-stone-500 shadow-sm backdrop-blur-sm transition-all hover:border-ember-600/40 hover:text-ember-700 active:scale-95 dark:border-stone-800 dark:bg-stone-900/90 dark:text-stone-400 dark:hover:border-ember-400/40 dark:hover:text-ember-300"
       >
         <span className="hidden sm:inline">press</span>
         <kbd className="rounded border border-stone-200 bg-stone-100 px-1.5 py-0.5 text-[10px] text-stone-600 transition-colors group-hover:border-ember-600/30 group-hover:text-ember-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:group-hover:text-ember-300">
@@ -440,7 +409,14 @@ function App() {
     <div className="min-h-screen">
       <ScrollProgress />
 
-      <main>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-stone-900 focus:px-4 focus:py-2 focus:text-sm focus:text-stone-50 dark:focus:bg-stone-100 dark:focus:text-stone-900"
+      >
+        Skip to content
+      </a>
+
+      <main id="main">
         <Hero onOpenPalette={() => setPaletteOpen(true)} />
 
         <Section id="about" number="01" title="About">
@@ -524,11 +500,7 @@ function App() {
         </Section>
       </main>
 
-      <footer className="relative overflow-hidden border-t border-stone-200/80 bg-white/40 dark:border-stone-800/80 dark:bg-stone-900/20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-ember-500/10 blur-3xl dark:bg-ember-400/10"
-        />
+      <footer className="relative border-t border-stone-200/80 dark:border-stone-800/80">
         <div className="relative mx-auto max-w-6xl px-6 py-16 sm:px-8">
           <div className="grid gap-10 sm:grid-cols-[1fr_auto] sm:items-end">
             <div>
