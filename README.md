@@ -20,19 +20,18 @@ I'm a student, an aspiring programmer, and someone fascinated by how things work
 - **AI & Reasoning** — Exploring how modern AI systems work beneath the surface
 - **Cross-pollination** — Connecting ideas across mathematics, engineering, and strategy
 
-## 🤔 Questions I like asking
+## 🛠️ Projects
 
-- Could this be implemented differently?
-- Is there a simpler or more efficient approach?
-- What happens if we combine two seemingly unrelated ideas?
-- Can I build a small version of this to understand how it works?
+- **[Ironclad](https://github.com/imshubhampy/Ironclad)** — A UCI-compatible chess engine written in Rust. Uses [cozy-chess](https://docs.rs/cozy-chess) for fast, legal bitboard move generation and implements its own iterative-deepening principal-variation search.
+- **[Kadak](https://github.com/imshubhampy/Kadak)** — Minimal, ephemeral peer-to-peer terminal chat over SSH. Every peer has an Ed25519 keypair; messages travel over a dedicated SSH subsystem between mutually pinned peers. No message history — nothing is written to a database, log, or disk.
+- **[sanol](https://github.com/imshubhampy/sanol)** — A Node.js command-line tool that converts an image into ASCII art and saves it to a `.txt file`. Run it with the single command `sanol`.
 
 ## 🧰 Tech I work with
 
 ```text
-Languages  : Python, TypeScript, JavaScript
+Languages  : Python, Rust, TypeScript, JavaScript
 Frontend   : React, Tailwind CSS, Vite
-Backend    : Node.js, REST APIs
+Backend    : Node.js, SSH, REST APIs
 Tools      : Git, Linux, Bash
 Learning   : Operating systems, Machine learning, Compilers
 ```
