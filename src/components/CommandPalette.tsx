@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { navLinks, socialLinks } from '../data'
 
-type CommandKind = 'top' | 'section' | 'theme' | 'copy' | 'social'
+const scrollBehavior = (): ScrollBehavior =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+
+type CommandKind = 'top' | 'section' | 'copy' | 'social'
 
 type CommandAction = {
   id: string
@@ -13,14 +16,12 @@ type CommandAction = {
 
 type CommandPaletteProps = {
   open: boolean
-  dark: boolean
   onClose: () => void
-  onToggleTheme: () => void
 }
 
 function PaletteIcon({ kind }: { kind: CommandKind }) {
   const common =
-    'h-4 w-4 text-stone-400 transition-colors group-aria-selected:text-ember-700 dark:group-aria-selected:text-ember-300'
+    'h-4 w-4 text-stone-400 transition-colors group-aria-selected:text-rust-700 dark:group-aria-selected:text-rust-300'
   switch (kind) {
     case 'top':
       return (
@@ -32,13 +33,6 @@ function PaletteIcon({ kind }: { kind: CommandKind }) {
       return (
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className={common}>
           <path d="M5 7h14M5 12h14M5 17h9" />
-        </svg>
-      )
-    case 'theme':
-      return (
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className={common}>
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M18.4 5.6l-1.1 1.1M6.7 17.3l-1.1 1.1" />
         </svg>
       )
     case 'copy':
@@ -58,16 +52,13 @@ function PaletteIcon({ kind }: { kind: CommandKind }) {
   }
 }
 
-export function CommandPalette({
-  open,
-  dark,
-  onClose,
-  onToggleTheme,
-}: CommandPaletteProps) {
+export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [copiedLabel, setCopiedLabel] = useState<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const previouslyFocused = useRef<HTMLElement | null>(null)
 
   const copyValue = (text: string, label: string) => {
     navigator.clipboard?.writeText(text)
@@ -87,7 +78,7 @@ export function CommandPalette({
       perform: () => {
         onClose()
         const target = document.querySelector(href)
-        target?.scrollIntoView({ behavior: 'smooth' })
+        target?.scrollIntoView({ behavior: scrollBehavior() })
       },
     }))
 
@@ -99,39 +90,33 @@ export function CommandPalette({
         kind: 'top',
         perform: () => {
           onClose()
-          window.scrollTo({ top: 0, behavior: 'smooth' })
+          window.scrollTo({ top: 0, behavior: scrollBehavior() })
         },
       },
       ...sectionActions,
       {
-        id: 'theme',
-        label: dark ? 'Switch to light theme' : 'Switch to dark theme',
-        hint: 'Appearance',
-        kind: 'theme',
-        perform: () => {
-          onToggleTheme()
-          onClose()
-        },
-      },
-      {
         id: 'copy-url',
-        label: copiedLabel === 'url' ? 'Copied page URL!' : 'Copy page URL',
+        label: copiedLabel === 'url' ? 'Copied page URL' : 'Copy page URL',
         hint: 'Share',
         kind: 'copy',
         perform: () => copyValue(window.location.href, 'url'),
       },
-      ...socialLinks.map(({ id, label, href }) => ({
+      ...socialLinks.map(({ id, label, handle, href }) => ({
         id: `social-${id}`,
-        label: `Open ${label} profile`,
+        label: id === 'email' ? `Email ${handle}` : `Open ${label} profile`,
         hint: 'Connect',
         kind: 'social' as const,
         perform: () => {
           onClose()
-          window.open(href, '_blank', 'noopener,noreferrer')
+          if (href?.startsWith('mailto:')) {
+            window.location.href = href
+          } else if (href) {
+            window.open(href, '_blank', 'noopener,noreferrer')
+          }
         },
       })),
     ]
-  }, [copiedLabel, dark, onClose, onToggleTheme])
+  }, [copiedLabel, onClose])
 
   const filtered = useMemo(() => {
     const trimmed = query.trim().toLowerCase()
@@ -144,16 +129,32 @@ export function CommandPalette({
   }, [actions, query])
 
   useEffect(() => {
-    if (open) {
-      setQuery('')
-      setSelectedIndex(0)
-      requestAnimationFrame(() => inputRef.current?.focus())
+    if (!open) return
+
+    previouslyFocused.current = document.activeElement as HTMLElement | null
+    setQuery('')
+    setSelectedIndex(0)
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const frame = requestAnimationFrame(() => inputRef.current?.focus())
+
+    return () => {
+      cancelAnimationFrame(frame)
+      document.body.style.overflow = previousOverflow
+      previouslyFocused.current?.focus()
     }
   }, [open])
 
   useEffect(() => {
     setSelectedIndex(0)
   }, [query])
+
+  useEffect(() => {
+    if (!open) return
+    document
+      .getElementById(`command-option-${selectedIndex}`)
+      ?.scrollIntoView({ block: 'nearest' })
+  }, [open, selectedIndex])
 
   if (!open) return null
 
@@ -172,6 +173,20 @@ export function CommandPalette({
     } else if (event.key === 'Enter' && filtered[selectedIndex]) {
       event.preventDefault()
       filtered[selectedIndex].perform()
+    } else if (event.key === 'Tab') {
+      const focusables = panelRef.current?.querySelectorAll<HTMLElement>(
+        'button, input, [href], [tabindex]:not([tabindex="-1"])',
+      )
+      if (!focusables?.length) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
   }
 
@@ -184,9 +199,10 @@ export function CommandPalette({
       className="fixed inset-0 z-50 flex items-start justify-center bg-stone-950/35 px-4 pt-[16vh] backdrop-blur-sm dark:bg-stone-950/70"
     >
       <div
+        ref={panelRef}
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
-        className="animate-fade-up w-full max-w-md overflow-hidden rounded-2xl border border-stone-200/90 bg-stone-50/95 shadow-2xl shadow-stone-900/20 ring-1 ring-black/5 backdrop-blur-xl dark:border-stone-800 dark:bg-stone-900/95 dark:ring-white/5"
+        className="anim-rise w-full max-w-md overflow-hidden rounded-lg border border-stone-300/90 bg-stone-50/95 shadow-2xl shadow-stone-950/20 backdrop-blur-xl dark:border-stone-700 dark:bg-stone-900/95"
       >
         <div className="flex items-center gap-3 border-b border-stone-200 px-4 py-3.5 dark:border-stone-800">
           <svg
@@ -203,19 +219,35 @@ export function CommandPalette({
           <input
             ref={inputRef}
             type="text"
+            role="combobox"
+            aria-expanded
+            aria-controls="command-list"
+            aria-autocomplete="list"
+            aria-activedescendant={
+              filtered[selectedIndex]
+                ? `command-option-${selectedIndex}`
+                : undefined
+            }
+            autoComplete="off"
+            spellCheck={false}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to section or action..."
-            className="w-full bg-transparent text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none dark:text-stone-100"
+            placeholder="Jump to a section or action…"
+            className="w-full bg-transparent font-sans text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none dark:text-stone-100"
           />
-          <kbd className="rounded-md bg-stone-200/70 px-1.5 py-0.5 font-mono text-[10px] text-stone-500 dark:bg-stone-800 dark:text-stone-400">
+          <kbd className="rounded border border-stone-300 px-1.5 py-0.5 font-mono text-[10px] text-stone-500 dark:border-stone-700 dark:text-stone-400">
             ESC
           </kbd>
         </div>
 
-        <ul className="max-h-72 overflow-y-auto p-2">
+        <ul
+          id="command-list"
+          role="listbox"
+          aria-label="Commands"
+          className="max-h-72 overflow-y-auto p-2"
+        >
           {filtered.length === 0 ? (
-            <li className="px-3 py-8 text-center text-sm text-stone-400">
+            <li role="presentation" className="px-3 py-8 text-center font-sans text-sm text-stone-400">
               No matching commands.
             </li>
           ) : (
@@ -223,10 +255,11 @@ export function CommandPalette({
               const active = index === selectedIndex
               const showHeader = index === 0 || filtered[index - 1].hint !== action.hint
               return (
-                <li key={action.id}>
+                <li key={action.id} role="presentation">
                   {showHeader && (
                     <p
-                      className={`px-3 pb-1 font-mono text-[10px] uppercase tracking-widest text-stone-400 ${
+                      aria-hidden="true"
+                      className={`px-3 pb-1 font-sans text-[11px] text-stone-400 ${
                         index === 0 ? 'pt-1' : 'pt-3'
                       }`}
                     >
@@ -235,26 +268,29 @@ export function CommandPalette({
                   )}
                   <button
                     type="button"
+                    id={`command-option-${index}`}
+                    role="option"
+                    aria-selected={active}
                     onMouseEnter={() => setSelectedIndex(index)}
                     onClick={action.perform}
-                    aria-selected={active}
-                    className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
+                    className={`group flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left font-sans text-sm transition-colors ${
                       active
-                        ? 'bg-ember-600/10 text-ember-800 dark:bg-ember-400/15 dark:text-ember-300'
+                        ? 'bg-rust-600/10 text-rust-800 dark:bg-rust-400/15 dark:text-rust-300'
                         : 'text-stone-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800/60'
                     }`}
                   >
                     <span
-                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                      aria-hidden="true"
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition-colors ${
                         active
-                          ? 'border-ember-600/25 bg-ember-600/10 dark:border-ember-400/25 dark:bg-ember-400/10'
-                          : 'border-stone-200 bg-white/60 dark:border-stone-800 dark:bg-stone-800/60'
+                          ? 'border-rust-600/25 bg-rust-600/10 dark:border-rust-400/25 dark:bg-rust-400/10'
+                          : 'border-stone-200 bg-stone-100/60 dark:border-stone-800 dark:bg-stone-800/60'
                       }`}
                     >
                       <PaletteIcon kind={action.kind} />
                     </span>
                     <span className="flex-1 font-medium">{action.label}</span>
-                    <span className="font-mono text-[11px] text-stone-400">
+                    <span aria-hidden="true" className="font-mono text-[11px] text-stone-400">
                       {active ? '↵' : ''}
                     </span>
                   </button>
@@ -264,14 +300,14 @@ export function CommandPalette({
           )}
         </ul>
 
-        <div className="flex items-center justify-between border-t border-stone-200 px-4 py-2.5 text-[11px] text-stone-400 dark:border-stone-800">
+        <div className="flex items-center justify-between border-t border-stone-200 px-4 py-2.5 font-sans text-[11px] text-stone-400 dark:border-stone-800">
           <span className="flex items-center gap-1.5">
-            <kbd className="rounded border border-stone-200 px-1 py-0.5 font-mono text-[10px] dark:border-stone-700">↑</kbd>
-            <kbd className="rounded border border-stone-200 px-1 py-0.5 font-mono text-[10px] dark:border-stone-700">↓</kbd>
+            <kbd className="rounded border border-stone-300 px-1 py-0.5 font-mono text-[10px] dark:border-stone-700">↑</kbd>
+            <kbd className="rounded border border-stone-300 px-1 py-0.5 font-mono text-[10px] dark:border-stone-700">↓</kbd>
             to navigate
           </span>
           <span className="flex items-center gap-1.5">
-            <kbd className="rounded border border-stone-200 px-1 py-0.5 font-mono text-[10px] dark:border-stone-700">↵</kbd>
+            <kbd className="rounded border border-stone-300 px-1 py-0.5 font-mono text-[10px] dark:border-stone-700">↵</kbd>
             to select
           </span>
         </div>

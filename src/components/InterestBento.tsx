@@ -1,13 +1,5 @@
-import { useState, type MouseEvent } from 'react'
+import { useState } from 'react'
 import { curiosities, type CuriosityKind } from '../data'
-
-function handleSpotlightMove(event: MouseEvent<HTMLDivElement>) {
-  const rect = event.currentTarget.getBoundingClientRect()
-  const x = event.clientX - rect.left
-  const y = event.clientY - rect.top
-  event.currentTarget.style.setProperty('--mouse-x', `${x}px`)
-  event.currentTarget.style.setProperty('--mouse-y', `${y}px`)
-}
 
 function MiniKnightBoard() {
   const [knight, setKnight] = useState<[number, number]>([1, 1])
@@ -19,11 +11,11 @@ function MiniKnightBoard() {
   }
 
   return (
-    <div className="mt-5 flex items-center justify-between gap-4 border-t border-stone-200/70 pt-4 dark:border-stone-800/80">
+    <div className="mt-6 flex items-center justify-between gap-4 border-t border-stone-200/70 pt-4 dark:border-stone-800/80">
       <div
         role="grid"
         aria-label="Interactive 4 by 4 knight moves board"
-        className="grid grid-cols-4 gap-0.5 rounded-lg border border-stone-200 bg-stone-200/60 p-1 shadow-xs dark:border-stone-800 dark:bg-stone-800/60"
+        className="grid grid-cols-4 gap-0.5 rounded-md border border-stone-300/80 bg-stone-200/70 p-1 dark:border-stone-700 dark:bg-stone-800/70"
       >
         {Array.from({ length: 16 }, (_, idx) => {
           const r = Math.floor(idx / 4)
@@ -40,14 +32,14 @@ function MiniKnightBoard() {
               aria-label={`Square ${String.fromCharCode(97 + c)}${4 - r}${
                 isCurrent ? ', knight here' : reachable ? ', legal knight move' : ''
               }`}
-              className={`flex h-6 w-6 items-center justify-center rounded-[4px] text-xs transition-all duration-150 sm:h-7 sm:w-7 ${
+              className={`flex h-6 w-6 items-center justify-center rounded-[2px] text-xs transition-colors sm:h-7 sm:w-7 ${
                 isCurrent
-                  ? 'scale-105 bg-ember-600 text-white shadow-sm dark:bg-ember-500 dark:text-stone-950'
+                  ? 'bg-rust-600 text-stone-50 dark:bg-rust-500 dark:text-stone-950'
                   : reachable
-                    ? 'bg-ember-500/20 text-ember-700 hover:bg-ember-500/35 dark:bg-ember-400/20 dark:text-ember-300 dark:hover:bg-ember-400/35'
+                    ? 'bg-rust-500/15 text-rust-700 hover:bg-rust-500/30 dark:bg-rust-400/15 dark:text-rust-300 dark:hover:bg-rust-400/30'
                     : isDarkSquare
-                      ? 'bg-stone-300/60 hover:bg-stone-300 dark:bg-stone-800 dark:hover:bg-stone-700'
-                      : 'bg-stone-50 hover:bg-stone-100 dark:bg-stone-900 dark:hover:bg-stone-800'
+                      ? 'bg-stone-200/70 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700'
+                      : 'bg-stone-100 hover:bg-stone-200/60 dark:bg-stone-900 dark:hover:bg-stone-800'
               }`}
             >
               {isCurrent ? '♞' : reachable ? '·' : ''}
@@ -55,8 +47,8 @@ function MiniKnightBoard() {
           )
         })}
       </div>
-      <span className="max-w-[6rem] font-mono text-[11px] leading-relaxed text-stone-400">
-        Click a square to move
+      <span className="max-w-[6.5rem] font-sans text-[12px] leading-snug text-stone-500 dark:text-stone-500">
+        Click a square to move the knight
       </span>
     </div>
   )
@@ -66,17 +58,15 @@ function ZetaToggle() {
   const [eulerForm, setEulerForm] = useState(false)
 
   return (
-    <div className="mt-5 flex items-center justify-between gap-3 border-t border-stone-200/70 pt-4 dark:border-stone-800/80">
+    <div className="mt-6 flex items-center justify-between gap-3 border-t border-stone-200/70 pt-4 dark:border-stone-800/80">
       <button
         type="button"
         onClick={() => setEulerForm((v) => !v)}
-        className="group flex items-center gap-2 rounded-lg border border-stone-200 bg-stone-100/70 px-3 py-1.5 font-mono text-xs text-stone-700 transition-colors hover:border-ember-500/50 hover:text-ember-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300 dark:hover:border-ember-400/50 dark:hover:text-ember-300"
+        className="border-b border-dashed border-stone-300 pb-0.5 font-mono text-[13px] text-stone-700 transition-colors hover:border-rust-500 hover:text-rust-700 dark:border-stone-700 dark:text-stone-300 dark:hover:border-rust-400 dark:hover:text-rust-300"
       >
-        <span>
-          {eulerForm ? 'ζ(s) = ∏ (1 − p⁻ˢ)⁻¹' : 'ζ(s) = ∑ n⁻ˢ'}
-        </span>
+        {eulerForm ? 'ζ(s) = ∏ (1 − p⁻ˢ)⁻¹' : 'ζ(s) = ∑ n⁻ˢ'}
       </button>
-      <span className="font-mono text-[11px] text-stone-400">
+      <span className="font-sans text-[12px] text-stone-500">
         {eulerForm ? 'Euler product' : 'Dirichlet series'}
       </span>
     </div>
@@ -84,7 +74,7 @@ function ZetaToggle() {
 }
 
 function CuriosityIcon({ kind }: { kind: CuriosityKind }) {
-  const common = 'h-4 w-4 text-ember-700 dark:text-ember-400'
+  const common = 'h-5 w-5 text-rust-600 dark:text-rust-400'
   switch (kind) {
     case 'math':
       return (
@@ -125,36 +115,34 @@ function CuriosityIcon({ kind }: { kind: CuriosityKind }) {
 
 export function InterestBento() {
   return (
-    <div className="grid gap-4 sm:grid-cols-6">
+    <div className="grid gap-px overflow-hidden rounded-lg border border-stone-200/90 bg-stone-200/90 sm:grid-cols-6 dark:border-stone-800/90 dark:bg-stone-800/90">
       {curiosities.map(({ kind, title, subtitle, description }, index) => {
         const isFeatured = index < 2
         return (
           <div
             key={title}
-            onMouseMove={handleSpotlightMove}
-            className={`spotlight-card hairline-accent group flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white/60 p-6 transition-colors duration-300 hover:border-stone-300 dark:border-stone-800/90 dark:bg-stone-900/40 dark:hover:border-stone-700 ${
+            className={`group flex flex-col bg-stone-50 p-6 transition-colors hover:bg-stone-100/60 dark:bg-stone-950 dark:hover:bg-stone-900/40 ${
               isFeatured ? 'sm:col-span-3' : 'sm:col-span-2'
             }`}
           >
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-stone-200/80 bg-stone-50 shadow-xs transition-colors group-hover:border-ember-500/30 dark:border-stone-800 dark:bg-stone-900">
-                  <CuriosityIcon kind={kind} />
-                </div>
-                <span className="font-mono text-[11px] tracking-wide text-stone-400">
-                  {subtitle}
-                </span>
-              </div>
-              <h3 className="mt-4 font-serif text-xl text-stone-900 dark:text-stone-50">
-                {title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-                {description}
-              </p>
+            <div className="flex items-start justify-between gap-3">
+              <CuriosityIcon kind={kind} />
+              <span className="font-mono text-[11px] text-rust-600 dark:text-rust-400">
+                {subtitle}
+              </span>
             </div>
 
-            {kind === 'math' && <ZetaToggle />}
-            {kind === 'chess' && <MiniKnightBoard />}
+            <h3 className="mt-5 font-sans text-xl font-medium tracking-[-0.01em] text-stone-900 transition-colors group-hover:text-rust-700 dark:text-stone-50 dark:group-hover:text-rust-300">
+              {title}
+            </h3>
+            <p className="mt-2 font-serif text-[15.5px] leading-relaxed text-stone-600 dark:text-stone-400">
+              {description}
+            </p>
+
+            <div className="mt-auto">
+              {kind === 'math' && <ZetaToggle />}
+              {kind === 'chess' && <MiniKnightBoard />}
+            </div>
           </div>
         )
       })}

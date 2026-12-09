@@ -25,30 +25,29 @@ export function QuestionDeck() {
   return (
     <div
       onKeyDown={handleKeyDown}
-      className="relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white/70 p-6 backdrop-blur-sm sm:p-7 dark:border-stone-800/90 dark:bg-stone-900/50"
+      className="border-l-2 border-rust-600/50 pl-5 sm:pl-6 dark:border-rust-400/50"
     >
-      <div className="relative flex items-center justify-between gap-4">
-        <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-ember-700 dark:text-ember-400">
-          <span className="h-1 w-1 rounded-full bg-ember-600 dark:bg-ember-400" />
+      <div className="flex items-center justify-between gap-4">
+        <span className="font-sans text-[13px] text-stone-500 dark:text-stone-400">
           Questions I like asking
         </span>
-        <span className="font-mono text-xs tabular-nums text-stone-400">
+        <span className="font-mono text-[11px] tabular-nums text-stone-400 dark:text-stone-500">
           {String(index + 1).padStart(2, '0')} /{' '}
           {String(guidingQuestions.length).padStart(2, '0')}
         </span>
       </div>
 
-      <div className="relative mt-4 min-h-[4.5rem] sm:min-h-[4rem]">
+      <div className="mt-4 min-h-[4.5rem] sm:min-h-[4rem]">
         <p
           key={index}
           aria-live="polite"
-          className="animate-fade-up font-serif text-xl italic leading-snug text-stone-900 sm:text-2xl dark:text-stone-100"
+          className="text-balance font-serif text-[22px] italic leading-snug text-stone-900 sm:text-[26px] dark:text-stone-100"
         >
           &ldquo;{guidingQuestions[index]}&rdquo;
         </p>
       </div>
 
-      <div className="relative mt-5 flex items-center justify-between gap-4 border-t border-stone-200/70 pt-4 dark:border-stone-800/80">
+      <div className="mt-5 flex items-center justify-between gap-4 border-t border-stone-200/70 pt-4 dark:border-stone-800/80">
         <div
           className="flex items-center gap-1.5"
           role="group"
@@ -61,12 +60,12 @@ export function QuestionDeck() {
               onClick={() => setIndex(dot)}
               aria-label={`Show question ${dot + 1}`}
               aria-current={dot === index ? 'true' : undefined}
-              className="group/dot flex h-5 items-center justify-center rounded-full"
+              className="group/dot flex h-5 items-center justify-center"
             >
               <span
                 className={`block rounded-full transition-all duration-300 ${
                   dot === index
-                    ? 'h-1.5 w-5 bg-ember-600 dark:bg-ember-400'
+                    ? 'h-1.5 w-4 bg-rust-600 dark:bg-rust-400'
                     : 'h-1.5 w-1.5 bg-stone-300 group-hover/dot:bg-stone-400 dark:bg-stone-700 dark:group-hover/dot:bg-stone-600'
                 }`}
               />
@@ -79,16 +78,16 @@ export function QuestionDeck() {
             type="button"
             onClick={prev}
             aria-label="Previous question"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 bg-stone-50 text-stone-600 transition-all hover:border-ember-600/40 hover:text-ember-700 active:scale-95 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:border-ember-400/40 dark:hover:text-ember-300"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-stone-300 text-stone-600 transition-colors hover:border-stone-400 hover:text-stone-900 active:scale-95 dark:border-stone-700 dark:text-stone-300 dark:hover:border-stone-600 dark:hover:text-stone-50"
           >
             <span aria-hidden="true">←</span>
           </button>
           <button
             type="button"
             onClick={next}
-            className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-medium text-stone-700 transition-all hover:border-ember-600/40 hover:text-ember-700 active:scale-95 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200 dark:hover:border-ember-400/40 dark:hover:text-ember-300"
+            aria-label="Next question"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-stone-300 text-stone-600 transition-colors hover:border-stone-400 hover:text-stone-900 active:scale-95 dark:border-stone-700 dark:text-stone-300 dark:hover:border-stone-600 dark:hover:text-stone-50"
           >
-            <span>Next</span>
             <span aria-hidden="true">→</span>
           </button>
         </div>

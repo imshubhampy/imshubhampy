@@ -36,7 +36,7 @@ export type Project = {
 }
 
 export type SocialLink = {
-  id: 'github'
+  id: 'github' | 'email' | 'x'
   label: string
   handle: string
   href?: string
@@ -48,7 +48,6 @@ export const navLinks: NavLink[] = [
   { href: '#interests', label: 'Interests' },
   { href: '#projects', label: 'Projects' },
   { href: '#now', label: 'Now' },
-  { href: '#website', label: 'Website' },
 ]
 
 export const projects: Project[] = [
@@ -87,6 +86,18 @@ export const socialLinks: SocialLink[] = [
     label: 'GitHub',
     handle: 'imshubhampy',
     href: 'https://github.com/imshubhampy',
+  },
+  {
+    id: 'email',
+    label: 'Email',
+    handle: 'imshubhampy@gmail.com',
+    href: 'mailto:imshubhampy@gmail.com',
+  },
+  {
+    id: 'x',
+    label: 'X',
+    handle: 'py.shubham',
+    href: 'https://x.com/py.shubham',
   },
 ]
 
