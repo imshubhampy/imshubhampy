@@ -62,7 +62,7 @@ function FocusList() {
                 type="button"
                 onClick={() => setExpanded(isOpen ? null : code)}
                 aria-expanded={isOpen}
-                className="group grid w-full grid-cols-[auto_1fr_auto] items-baseline gap-x-4 gap-y-1.5 py-4 text-left sm:grid-cols-[11rem_1fr_auto] sm:gap-x-8"
+                className="group grid w-full grid-cols-[auto_1fr_auto] items-baseline gap-x-4 gap-y-1.5 py-4 text-left sm:grid-cols-[14rem_1fr_auto] sm:gap-x-8"
               >
                 <span className="flex items-baseline gap-3">
                   <span className="font-mono text-[11px] tracking-wide text-rust-600 dark:text-rust-400">
@@ -91,7 +91,7 @@ function FocusList() {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="mb-4 border-l-2 border-rust-600/40 pl-4 font-serif text-[15px] leading-relaxed text-stone-600 sm:ml-[13rem] dark:border-rust-400/40 dark:text-stone-400">
+                <p className="mb-4 border-l-2 border-rust-600/40 pl-4 font-serif text-[15px] leading-relaxed text-stone-600 sm:ml-[16rem] dark:border-rust-400/40 dark:text-stone-400">
                   {detail}
                 </p>
               </div>
